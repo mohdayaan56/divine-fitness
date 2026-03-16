@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - Divine Fitness</title>
+    <meta name="description" content="Learn about Divine Fitness - our story, mission, values, and commitment to transforming lives through fitness.">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" media="print" onload="this.media='all'">
+    <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"></noscript>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <canvas id="navParticles" class="nav-particles"></canvas>
+        <div class="container">
+            <div class="nav-wrapper">
+                <div class="logo">
+                    <i class="fas fa-dumbbell"></i>
+                    <span>DIVINE FITNESS</span>
+                </div>
+                <div class="nav-menu" id="navMenu">
+                    <a href="index.html" class="nav-link">Home</a>
+                    <a href="index.html#classes" class="nav-link">Classes</a>
+                    <a href="index.html#membership" class="nav-link">Membership</a>
+                    <a href="index.html#facilities" class="nav-link">Facilities</a>
+                    <a href="index.html#trainers" class="nav-link">Trainers</a>
+                    <a href="index.html#testimonials" class="nav-link">Testimonials</a>
+                    <a href="index.html#contact" class="nav-link">Contact</a>
+                    <a href="about.html" class="nav-link active">About</a>
+                </div>
+                <div class="nav-actions">
+                    <a href="index.html#membership" class="btn-primary">Join Now</a>
+                    <button class="mobile-toggle" id="mobileToggle">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div id="aboutThreadsContainer" class="threads-container"></div>
+        <div class="page-header-overlay"></div>
+        <div class="container">
+            <h1 class="page-title">About Divine Fitness</h1>
+            <p class="page-subtitle">Where passion meets purpose in the pursuit of wellness</p>
+        </div>
+    </section>
+
+    <!-- Our Story Section -->
+    <section class="about-story">
+        <div class="threads-container" id="storyThreadsContainer"></div>
+        <div class="container" style="position: relative; z-index: 1;">
+            <div class="story-grid">
+                <div class="story-content">
+                    <h2>Our Story</h2>
+                    <p>Founded in 2015, Divine Fitness began with a simple yet powerful vision: to create a fitness sanctuary where everyone—regardless of their fitness level—could feel empowered, supported, and inspired to reach their goals.</p>
+                    
+                    <p>What started as a small 3,000 square foot facility with just 10 members has grown into a 50,000 square foot state-of-the-art fitness center serving over 5,000 members. But through all the growth, one thing has remained constant: our unwavering commitment to our members' success.</p>
+                    
+                    <p>We believe fitness is not just about physical transformation—it's about mental strength, emotional resilience, and building a community that lifts each other up. Every class, every training session, and every interaction is designed to help you become the best version of yourself.</p>
+                </div>
+                <div class="story-image">
+                    <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=800" alt="Divine Fitness Story">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mission & Vision -->
+    <section class="mission-vision">
+        <div class="threads-container" id="missionThreadsContainer"></div>
+        <div class="container" style="position: relative; z-index: 1;">
+            <div class="mv-grid">
+                <div class="mv-card">
+                    <div class="mv-icon">
+                        <i class="fas fa-bullseye"></i>
+                    </div>
+                    <h3>Our Mission</h3>
+                    <p>To inspire and empower individuals to achieve their fitness goals through world-class facilities, expert guidance, and an inclusive community that celebrates every victory, big or small.</p>
+                </div>
+                <div class="mv-card">
+                    <div class="mv-icon">
+                        <i class="fas fa-eye"></i>
+                    </div>
+                    <h3>Our Vision</h3>
+                    <p>To be recognized as the leading fitness center that transforms lives, setting the standard for excellence in health, wellness, and personal development.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Core Values -->
+    <section class="core-values">
+        <div class="threads-container" id="valuesThreadsContainer"></div>
+        <div class="container" style="position: relative; z-index: 1;">
+            <div class="section-header">
+                <h2 class="section-title">Our Core Values</h2>
+                <p class="section-subtitle">The principles that guide everything we do</p>
+            </div>
+
+            <div class="values-grid">
+                <div class="value-card">
+                    <div class="value-icon">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    <h4>Inclusivity</h4>
+                    <p>We welcome everyone, regardless of age, fitness level, or background. Our gym is a judgment-free zone where all are celebrated.</p>
+                </div>
+
+                <div class="value-card">
+                    <div class="value-icon">
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <h4>Excellence</h4>
+                    <p>We strive for excellence in everything—from our equipment and facilities to our training programs and customer service.</p>
+                </div>
+
+                <div class="value-card">
+                    <div class="value-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h4>Community</h4>
+                    <p>We're more than a gym—we're a family. We build lasting relationships and support each other's journeys.</p>
+                </div>
+
+                <div class="value-card">
+                    <div class="value-icon">
+                        <i class="fas fa-lightbulb"></i>
+                    </div>
+                    <h4>Innovation</h4>
+                    <p>We continuously evolve, adopting the latest fitness trends, technology, and training methodologies to serve you better.</p>
+                </div>
+
+                <div class="value-card">
+                    <div class="value-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h4>Integrity</h4>
+                    <p>We operate with transparency, honesty, and accountability in all our interactions and business practices.</p>
+                </div>
+
+                <div class="value-card">
+                    <div class="value-icon">
+                        <i class="fas fa-rocket"></i>
+                    </div>
+                    <h4>Empowerment</h4>
+                    <p>We equip our members with the knowledge, tools, and confidence to take control of their health and wellness.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- What Makes Us Different -->
+    <section class="what-makes-different">
+        <div class="threads-container" id="differentThreadsContainer"></div>
+        <div class="container" style="position: relative; z-index: 1;">
+            <div class="section-header">
+                <h2 class="section-title">What Makes Us Different</h2>
+                <p class="section-subtitle">The Divine Fitness advantage</p>
+            </div>
+
+            <div class="difference-grid">
+                <div class="difference-item">
+                    <div class="difference-number">01</div>
+                    <h4>Certified Expert Trainers</h4>
+                    <p>All our trainers hold nationally recognized certifications and undergo continuous education to stay at the forefront of fitness science.</p>
+                </div>
+
+                <div class="difference-item">
+                    <div class="difference-number">02</div>
+                    <h4>Personalized Approach</h4>
+                    <p>No cookie-cutter programs here. We create customized fitness and nutrition plans tailored to your unique goals and lifestyle.</p>
+                </div>
+
+                <div class="difference-item">
+                    <div class="difference-number">03</div>
+                    <h4>State-of-the-Art Equipment</h4>
+                    <p>We invest in the best equipment from leading brands, ensuring you have access to cutting-edge fitness technology.</p>
+                </div>
+
+                <div class="difference-item">
+                    <div class="difference-number">04</div>
+                    <h4>Holistic Wellness</h4>
+                    <p>We address all aspects of health—physical fitness, nutrition, mental wellness, and recovery—for complete transformation.</p>
+                </div>
+
+                <div class="difference-item">
+                    <div class="difference-number">05</div>
+                    <h4>Results-Driven Programs</h4>
+                    <p>Our programs are scientifically designed and proven to deliver results. We track progress and adjust strategies to ensure success.</p>
+                </div>
+
+                <div class="difference-item">
+                    <div class="difference-number">06</div>
+                    <h4>Vibrant Community</h4>
+                    <p>Join a community of like-minded individuals who motivate, inspire, and celebrate each other's achievements.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Timeline -->
+    <section class="timeline-section">
+        <div class="threads-container" id="timelineThreadsContainer"></div>
+        <div class="container" style="position: relative; z-index: 1;">
+            <div class="section-header">
+                <h2 class="section-title">Our Journey</h2>
+                <p class="section-subtitle">Milestones that shaped Divine Fitness</p>
+            </div>
+
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-year">2015</div>
+                    <div class="timeline-content">
+                        <h4>The Beginning</h4>
+                        <p>Divine Fitness opens its doors with 10 founding members and a dream to change lives.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-year">2017</div>
+                    <div class="timeline-content">
+                        <h4>First Expansion</h4>
+                        <p>Doubled our space to 6,000 sq ft and added group fitness classes. Membership grows to 500.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-year">2019</div>
+                    <div class="timeline-content">
+                        <h4>Award Recognition</h4>
+                        <p>Named "Best Fitness Center" by the Regional Business Journal. Launched personal training program.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-year">2021</div>
+                    <div class="timeline-content">
+                        <h4>Major Renovation</h4>
+                        <p>Complete facility overhaul with new equipment, added swimming pool, sauna, and expanded to 30,000 sq ft.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-year">2023</div>
+                    <div class="timeline-content">
+                        <h4>5,000 Members Strong</h4>
+                        <p>Reached 5,000 active members. Introduced nutrition counseling and wellness programs.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-year">2025</div>
+                    <div class="timeline-content">
+                        <h4>Innovation Hub</h4>
+                        <p>Expanded to 50,000 sq ft, added sports court, and launched mobile app for seamless member experience.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Leadership -->
+    <section class="leadership-section">
+        <div class="threads-container" id="leadershipThreadsContainer"></div>
+        <div class="container" style="position: relative; z-index: 1;">
+            <div class="section-header">
+                <h2 class="section-title">Leadership Team</h2>
+                <p class="section-subtitle">The visionaries behind Divine Fitness</p>
+            </div>
+
+            <div class="leadership-grid">
+                <div class="leader-card">
+                    <div class="leader-image">
+                        <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=600" alt="Michael Stevens">
+                    </div>
+                    <div class="leader-info">
+                        <h3>Michael Stevens</h3>
+                        <span class="leader-role">Founder & CEO</span>
+                        <p>Former professional athlete with 20+ years in the fitness industry. Michael's vision and passion drive our commitment to excellence.</p>
+                    </div>
+                </div>
+
+                <div class="leader-card">
+                    <div class="leader-image">
+                        <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=600" alt="Dr. Sarah Johnson">
+                    </div>
+                    <div class="leader-info">
+                        <h3>Dr. Sarah Johnson</h3>
+                        <span class="leader-role">Director of Wellness</span>
+                        <p>PhD in Exercise Science and certified nutritionist. Sarah oversees all our training programs and wellness initiatives.</p>
+                    </div>
+                </div>
+
+                <div class="leader-card">
+                    <div class="leader-image">
+                        <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=600" alt="David Martinez">
+                    </div>
+                    <div class="leader-info">
+                        <h3>David Martinez</h3>
+                        <span class="leader-role">Operations Manager</span>
+                        <p>15 years of experience in facility management. David ensures every aspect of our gym runs smoothly and efficiently.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action -->
+    <section class="cta-section">
+        <div class="threads-container" id="ctaThreadsContainer"></div>
+        <div class="container" style="position: relative; z-index: 1;">
+            <div class="cta-content">
+                <h2>Ready to Start Your Transformation?</h2>
+                <p>Join thousands of members who have already discovered the Divine Fitness difference.</p>
+                <div class="cta-buttons">
+                    <a href="index.html#membership" class="btn-large btn-primary">Become a Member</a>
+                    <a href="index.html#contact" class="btn-large btn-secondary">Schedule a Tour</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <i class="fas fa-dumbbell"></i>
+                        <span>DIVINE FITNESS</span>
+                    </div>
+                    <p>Transform your body, elevate your mind. Join the Divine Fitness community today.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                        <a href="#"><i class="fab fa-tiktok"></i></a>
+                    </div>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html#classes">Classes</a></li>
+                        <li><a href="index.html#membership">Membership</a></li>
+                        <li><a href="index.html#facilities">Facilities</a></li>
+                        <li><a href="index.html#trainers">Trainers</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Support</h4>
+                    <ul>
+                        <li><a href="faq.html">FAQ</a></li>
+                        <li><a href="index.html#contact">Contact Us</a></li>
+                        <li><a href="#">Member Portal</a></li>
+                        <li><a href="#">Book a Class</a></li>
+                        <li><a href="#">Careers</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Newsletter</h4>
+                    <p>Get fitness tips and exclusive offers delivered to your inbox.</p>
+                    <form class="newsletter-form">
+                        <input type="email" placeholder="Your email address" required>
+                        <button type="submit"><i class="fas fa-paper-plane"></i></button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 Divine Fitness. All rights reserved.</p>
+                <div class="footer-legal">
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                    <a href="#">Cancellation Policy</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+    <style>
+        /* Additional styles for About page */
+        .page-header {
+            height: 400px;
+            background: url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=1920') center/cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            margin-top: 80px;
+            overflow: hidden;
+        }
+
+        .page-header-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(255, 71, 87, 0.9) 0%, rgba(45, 52, 54, 0.9) 100%);
+        }
+
+        .page-header .container {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            color: white;
+        }
+
+        .page-title {
+            font-size: 56px;
+            font-weight: 800;
+            margin-bottom: 15px;
+        }
+
+        .page-subtitle {
+            font-size: 20px;
+            opacity: 0.9;
+        }
+
+        .about-story {
+            padding: 100px 0;
+        }
+
+        .story-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .story-content h2 {
+            font-size: 42px;
+            margin-bottom: 25px;
+            color: var(--text-dark);
+        }
+
+        .story-content p {
+            font-size: 18px;
+            line-height: 1.8;
+            color: var(--text-light);
+            margin-bottom: 20px;
+        }
+
+        .story-image img {
+            border-radius: 20px;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .mission-vision {
+            background: var(--light-bg);
+            padding: 100px 0;
+        }
+
+        .mv-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 40px;
+        }
+
+        .mv-card {
+            background: white;
+            padding: 50px;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            text-align: center;
+        }
+
+        .mv-icon {
+            width: 100px;
+            height: 100px;
+            background: var(--gradient-primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+            font-size: 48px;
+            color: white;
+        }
+
+        .mv-card h3 {
+            font-size: 32px;
+            margin-bottom: 20px;
+        }
+
+        .mv-card p {
+            font-size: 18px;
+            line-height: 1.8;
+            color: var(--text-light);
+        }
+
+        .core-values {
+            padding: 100px 0;
+        }
+
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .value-card {
+            background: var(--light-bg);
+            padding: 40px 30px;
+            border-radius: 15px;
+            text-align: center;
+            transition: var(--transition);
+        }
+
+        .value-card:hover {
+            background: white;
+            box-shadow: var(--shadow-lg);
+            transform: translateY(-10px);
+        }
+
+        .value-icon {
+            width: 70px;
+            height: 70px;
+            background: var(--gradient-primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 32px;
+            color: white;
+        }
+
+        .value-card h4 {
+            font-size: 22px;
+            margin-bottom: 15px;
+        }
+
+        .value-card p {
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+
+        .what-makes-different {
+            background: var(--light-bg);
+            padding: 100px 0;
+        }
+
+        .difference-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 40px;
+        }
+
+        .difference-item {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+            position: relative;
+        }
+
+        .difference-number {
+            position: absolute;
+            top: -20px;
+            left: 40px;
+            width: 60px;
+            height: 60px;
+            background: var(--gradient-primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            font-weight: 800;
+            color: white;
+        }
+
+        .difference-item h4 {
+            font-size: 24px;
+            margin-top: 20px;
+            margin-bottom: 15px;
+        }
+
+        .difference-item p {
+            color: var(--text-light);
+            line-height: 1.7;
+        }
+
+        .timeline-section {
+            padding: 100px 0;
+        }
+
+        .timeline {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 4px;
+            height: 100%;
+            background: var(--primary-color);
+        }
+
+        .timeline-item {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            margin-bottom: 60px;
+            position: relative;
+        }
+
+        .timeline-item:nth-child(even) {
+            direction: rtl;
+        }
+
+        .timeline-year {
+            text-align: right;
+            font-size: 48px;
+            font-weight: 800;
+            color: var(--primary-color);
+            padding-top: 10px;
+        }
+
+        .timeline-item:nth-child(even) .timeline-year {
+            text-align: left;
+        }
+
+        .timeline-content {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+            direction: ltr;
+        }
+
+        .timeline-content h4 {
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+
+        .timeline-content p {
+            color: var(--text-light);
+            line-height: 1.7;
+        }
+
+        .leadership-section {
+            background: var(--light-bg);
+            padding: 100px 0;
+        }
+
+        .leadership-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+        }
+
+        .leader-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        .leader-image {
+            height: 350px;
+            overflow: hidden;
+        }
+
+        .leader-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .leader-info {
+            padding: 30px;
+            text-align: center;
+        }
+
+        .leader-info h3 {
+            font-size: 24px;
+            margin-bottom: 5px;
+        }
+
+        .leader-role {
+            color: var(--primary-color);
+            font-weight: 600;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            display: block;
+            margin-bottom: 15px;
+        }
+
+        .leader-info p {
+            color: var(--text-light);
+            line-height: 1.7;
+        }
+
+        .cta-section {
+            padding: 100px 0;
+            background: var(--gradient-dark);
+            text-align: center;
+            color: white;
+        }
+
+        .cta-content h2 {
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+
+        .cta-content p {
+            font-size: 20px;
+            margin-bottom: 40px;
+            opacity: 0.9;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        @media (max-width: 768px) {
+            .story-grid,
+            .mv-grid,
+            .difference-grid,
+            .leadership-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .values-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .timeline::before {
+                left: 30px;
+            }
+
+            .timeline-item {
+                grid-template-columns: 1fr;
+                padding-left: 80px;
+            }
+
+            .timeline-item:nth-child(even) {
+                direction: ltr;
+            }
+
+            .timeline-year {
+                position: absolute;
+                left: 0;
+                text-align: left;
+                font-size: 32px;
+            }
+
+            .page-title {
+                font-size: 36px;
+            }
+        }
+    </style>
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gl-matrix@3.4.3/gl-matrix-min.js"></script>
+    <script src="js/ogl-bundle.js"></script>
+    <script src="js/threads.js"></script>
+    <script src="js/script.js"></script>
+    <script>
+        // Initialize threads for all sections on about page
+        window.addEventListener('DOMContentLoaded', function() {
+            console.log('About page loaded, initializing threads...');
+            console.log('OGL available:', typeof OGL !== 'undefined');
+            console.log('initThreadsEffect available:', typeof initThreadsEffect !== 'undefined');
+            
+            if (typeof initThreadsEffect !== 'undefined') {
+                const threadConfigs = [
+                    { id: 'aboutThreadsContainer', delay: 0 },
+                    { id: 'storyThreadsContainer', delay: 100 },
+                    { id: 'missionThreadsContainer', delay: 200 },
+                    { id: 'valuesThreadsContainer', delay: 300 },
+                    { id: 'differentThreadsContainer', delay: 400 },
+                    { id: 'timelineThreadsContainer', delay: 500 },
+                    { id: 'leadershipThreadsContainer', delay: 600 },
+                    { id: 'ctaThreadsContainer', delay: 700 }
+                ];
+                
+                threadConfigs.forEach(config => {
+                    setTimeout(() => {
+                        const elem = document.getElementById(config.id);
+                        console.log(`Checking ${config.id}:`, elem ? 'Found' : 'Not found');
+                        if (elem) {
+                            console.log(`  - Dimensions: ${elem.offsetWidth}x${elem.offsetHeight}`);
+                            initThreadsEffect(config.id, [1, 1, 1], 0.5, 0, true);
+                        }
+                    }, config.delay);
+                });
+            } else {
+                console.error('initThreadsEffect function not available!');
+            }
+        });
+    </script>
+</body>
+</html>

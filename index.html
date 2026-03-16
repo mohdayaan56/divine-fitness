@@ -1,0 +1,1251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Divine Fitness - Transform Your Body, Elevate Your Mind</title>
+    <meta name="description" content="Premium fitness center offering personalized training, group classes, and state-of-the-art facilities. Join Divine Fitness today!">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/infinite-menu.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" media="print" onload="this.media='all'">
+    <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"></noscript>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <canvas id="navParticles" class="nav-particles"></canvas>
+        <div class="container">
+            <div class="nav-wrapper">
+                <div class="logo">
+                    <i class="fas fa-dumbbell"></i>
+                    <span>DIVINE FITNESS</span>
+                </div>
+                <div class="nav-menu" id="navMenu">
+                    <a href="#home" class="nav-link">Home</a>
+                    <a href="#classes" class="nav-link">Classes</a>
+                    <a href="#membership" class="nav-link">Membership</a>
+                    <a href="#facilities" class="nav-link">Facilities</a>
+                    <a href="#trainers" class="nav-link">Trainers</a>
+                    <a href="#testimonials" class="nav-link">Testimonials</a>
+                    <a href="#contact" class="nav-link">Contact</a>
+                    <a href="#" class="nav-link">About</a>
+                </div>
+                <div class="nav-actions">
+                    <button class="btn-primary" id="navJoinNow" onclick="openJoinModal()">Join Now</button>
+                    <button class="mobile-toggle" id="mobileToggle">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-background">
+            <!-- YouTube video loads only after user clicks play or page is idle -->
+            <div id="heroVideoFacade" class="hero-video-facade" title="Play background video">
+                <div class="hero-play-btn">&#9654;</div>
+            </div>
+            <div class="hero-overlay"></div>
+        </div>
+        <button class="mute-toggle" id="muteToggle" title="Toggle Audio">
+            <i class="fas fa-volume-mute"></i>
+        </button>
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-title">
+                    <span class="reveal-text">Transform Your Body</span>
+                    <span class="reveal-text delay-1">Elevate Your Mind</span>
+                </h1>
+                <p class="hero-subtitle reveal-text delay-2">
+                    Mysore's premier fitness destination — expert trainers, premium equipment, and a community that pushes you to be your best.
+                </p>
+                <div class="hero-cta reveal-text delay-3">
+                    <a href="#membership" class="btn-large btn-primary pulse-btn">Start Your Journey</a>
+                    <a href="#classes" class="btn-large btn-secondary">View Classes</a>
+                </div>
+                <div class="hero-stats reveal-text delay-4">
+                    <div class="stat-item">
+                        <div class="stat-number" data-count="200">0</div>
+                        <div class="stat-label">Active Members</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number" data-count="2">0</div>
+                        <div class="stat-label">Expert Trainers</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number" data-count="4">0</div>
+                        <div class="stat-label">Membership Plans</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <span>Scroll</span>
+            <i class="fas fa-chevron-down"></i>
+        </div>
+    </section>
+
+    <!-- 3D Interactive Menu Section -->
+    <section id="infinite-menu-section" style="height: 100vh; position: relative; background: #000000;">
+        <div id="infiniteMenuContainer" style="width: 100%; height: 100%; position: relative;">
+            <canvas id="infinite-grid-menu-canvas" style="width: 100%; height: 100%;"></canvas>
+            <div id="actionButton" class="action-button inactive">
+                <p class="action-button-icon">&#x2197;</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Classes Schedule Section -->
+    <section id="classes" class="classes-section">
+        <div class="threads-container" id="classesThreadsContainer"></div>
+        <div class="container" style="position: relative; z-index: 1;">
+            <div class="section-header">
+                <h2 class="section-title scroll-float">Our Classes</h2>
+                <p class="section-subtitle scroll-float">Choose from 4 weekly classes designed to match your fitness goals</p>
+            </div>
+
+            <!-- Class Filters -->
+            <div class="class-filters-wrapper">
+                <div class="class-filters infinite-menu">
+                    <button class="filter-btn active" data-filter="all">All Classes</button>
+                    <button class="filter-btn" data-filter="strength">Strength</button>
+                    <button class="filter-btn" data-filter="cardio">Cardio</button>
+                    <button class="filter-btn" data-filter="mindfulness">Mindfulness</button>
+                    <button class="filter-btn" data-filter="dance">Dance</button>
+                    <!-- Duplicate for infinite effect -->
+                    <button class="filter-btn" data-filter="all">All Classes</button>
+                    <button class="filter-btn" data-filter="strength">Strength</button>
+                    <button class="filter-btn" data-filter="cardio">Cardio</button>
+                    <button class="filter-btn" data-filter="mindfulness">Mindfulness</button>
+                    <button class="filter-btn" data-filter="dance">Dance</button>
+                </div>
+            </div>
+
+            <!-- Class Grid -->
+            <div class="class-grid">
+                <div class="class-card" data-category="strength">
+                    <div class="class-image">
+                        <img loading="lazy" src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=600" alt="CrossFit">
+                        <div class="class-badge">Beginner-Advanced</div>
+                    </div>
+                    <div class="class-content">
+                        <h3>CrossFit Training</h3>
+                        <p>High-intensity functional movements that build strength, endurance, and power.</p>
+                        <div class="class-info">
+                            <div class="info-item">
+                                <i class="fas fa-clock"></i>
+                                <span>60 min</span>
+                            </div>
+                            <div class="info-item">
+                                <i class="fas fa-fire"></i>
+                                <span>High Intensity</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="class-card" data-category="cardio">
+                    <div class="class-image">
+                        <img loading="lazy" src="https://images.unsplash.com/photo-1607962837359-5e7e89f86776?w=600" alt="Spinning">
+                        <div class="class-badge">All Levels</div>
+                    </div>
+                    <div class="class-content">
+                        <h3>Indoor Cycling</h3>
+                        <p>High-energy cycling workouts with motivating music and expert instructors.</p>
+                        <div class="class-info">
+                            <div class="info-item">
+                                <i class="fas fa-clock"></i>
+                                <span>45 min</span>
+                            </div>
+                            <div class="info-item">
+                                <i class="fas fa-fire"></i>
+                                <span>High Intensity</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="class-card" data-category="mindfulness">
+                    <div class="class-image">
+                        <img loading="lazy" src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=600" alt="Yoga">
+                        <div class="class-badge">All Levels</div>
+                    </div>
+                    <div class="class-content">
+                        <h3>Vinyasa Yoga</h3>
+                        <p>Flow through poses with breath awareness to build flexibility and inner peace.</p>
+                        <div class="class-info">
+                            <div class="info-item">
+                                <i class="fas fa-clock"></i>
+                                <span>60 min</span>
+                            </div>
+                            <div class="info-item">
+                                <i class="fas fa-fire"></i>
+                                <span>Low Intensity</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="class-card" data-category="cardio">
+                    <div class="class-image">
+                        <img loading="lazy" src="https://images.unsplash.com/photo-1601422407692-ec4eeec1d9b3?w=600" alt="HIIT">
+                        <div class="class-badge">Intermediate</div>
+                    </div>
+                    <div class="class-content">
+                        <h3>HIIT Bootcamp</h3>
+                        <p>Explosive intervals combining cardio and strength for maximum calorie burn.</p>
+                        <div class="class-info">
+                            <div class="info-item">
+                                <i class="fas fa-clock"></i>
+                                <span>45 min</span>
+                            </div>
+                            <div class="info-item">
+                                <i class="fas fa-fire"></i>
+                                <span>Very High</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="class-card" data-category="dance">
+                    <div class="class-image">
+                        <img loading="lazy" src="https://images.unsplash.com/photo-1518611012118-696072aa579a?w=600" alt="Zumba">
+                        <div class="class-badge">All Levels</div>
+                    </div>
+                    <div class="class-content">
+                        <h3>Zumba Fitness</h3>
+                        <p>Dance your way to fitness with Latin-inspired rhythms and easy-to-follow moves.</p>
+                        <div class="class-info">
+                            <div class="info-item">
+                                <i class="fas fa-clock"></i>
+                                <span>60 min</span>
+                            </div>
+                            <div class="info-item">
+                                <i class="fas fa-fire"></i>
+                                <span>Medium Intensity</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="class-card" data-category="strength">
+                    <div class="class-image">
+                        <img loading="lazy" src="https://images.unsplash.com/photo-1574680096145-d05b474e2155?w=800" alt="Strength Training">
+                        <div class="class-badge">All Levels</div>
+                    </div>
+                    <div class="class-content">
+                        <h3>Strength & Conditioning</h3>
+                        <p>Build lean muscle and increase power with progressive weight training techniques.</p>
+                        <div class="class-info">
+                            <div class="info-item">
+                                <i class="fas fa-clock"></i>
+                                <span>60 min</span>
+                            </div>
+                            <div class="info-item">
+                                <i class="fas fa-fire"></i>
+                                <span>Medium Intensity</span>
+                            </div>
+                        </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Membership Plans Section -->
+    <section id="membership" class="membership-section">
+        <div class="threads-container" id="membershipThreadsContainer"></div>
+        <div class="container" style="position: relative; z-index: 1;">
+            <div class="section-header">
+                <h2 class="section-title scroll-float">Membership Plans</h2>
+                <p class="section-subtitle scroll-float">Choose the perfect plan that fits your fitness journey</p>
+            </div>
+
+            <!-- Membership Type Toggle -->
+            <div class="membership-toggle-wrap">
+                <div class="membership-toggle">
+                    <button class="plan-toggle-btn active" data-plan="without">Without Cardio</button>
+                    <button class="plan-toggle-btn" data-plan="with">With Cardio</button>
+                </div>
+                <p class="toggle-hint">Cardio includes treadmill, cycling &amp; HIIT sessions</p>
+            </div>
+
+            <!-- WITHOUT CARDIO PLANS -->
+            <div class="pricing-cards plan-group" id="planWithout">
+                <div class="pricing-card">
+                    <div class="pricing-header">
+                        <h3>Monthly</h3>
+                        <div class="price">
+                            <span class="currency">₹</span>
+                            <span class="amount">2,000</span>
+                            <span class="period">/month</span>
+                        </div>
+                    </div>
+                    <div class="pricing-features">
+                        <ul>
+                            <li><i class="fas fa-check"></i> Full gym access</li>
+                            <li><i class="fas fa-check"></i> Free weights &amp; machines</li>
+                            <li><i class="fas fa-check"></i> Changing room &amp; lockers</li>
+                            <li><i class="fas fa-check"></i> Expert trainer guidance</li>
+                            <li><i class="fas fa-times"></i> Cardio equipment</li>
+                            <li><i class="fas fa-times"></i> HIIT &amp; cycling sessions</li>
+                        </ul>
+                    </div>
+                    <button class="btn-pricing" data-plan="Monthly" data-type="Without Cardio" data-price="2000">Join Now</button>
+                </div>
+
+                <div class="pricing-card">
+                    <div class="pricing-header">
+                        <h3>3 Months</h3>
+                        <div class="price">
+                            <span class="currency">₹</span>
+                            <span class="amount">5,000</span>
+                            <span class="period">/3 months</span>
+                        </div>
+                        <p class="save-tag">Save ₹1,000</p>
+                    </div>
+                    <div class="pricing-features">
+                        <ul>
+                            <li><i class="fas fa-check"></i> Full gym access</li>
+                            <li><i class="fas fa-check"></i> Free weights &amp; machines</li>
+                            <li><i class="fas fa-check"></i> Changing room &amp; lockers</li>
+                            <li><i class="fas fa-check"></i> Expert trainer guidance</li>
+                            <li><i class="fas fa-times"></i> Cardio equipment</li>
+                            <li><i class="fas fa-times"></i> HIIT &amp; cycling sessions</li>
+                        </ul>
+                    </div>
+                    <button class="btn-pricing" data-plan="3 Months" data-type="Without Cardio" data-price="5000">Join Now</button>
+                </div>
+
+                <div class="pricing-card featured">
+                    <div class="popular-badge">Best Value</div>
+                    <div class="pricing-header">
+                        <h3>6 Months</h3>
+                        <div class="price">
+                            <span class="currency">₹</span>
+                            <span class="amount">8,000</span>
+                            <span class="period">/6 months</span>
+                        </div>
+                        <p class="save-tag">Save ₹4,000</p>
+                    </div>
+                    <div class="pricing-features">
+                        <ul>
+                            <li><i class="fas fa-check"></i> Full gym access</li>
+                            <li><i class="fas fa-check"></i> Free weights &amp; machines</li>
+                            <li><i class="fas fa-check"></i> Changing room &amp; lockers</li>
+                            <li><i class="fas fa-check"></i> Expert trainer guidance</li>
+                            <li><i class="fas fa-times"></i> Cardio equipment</li>
+                            <li><i class="fas fa-times"></i> HIIT &amp; cycling sessions</li>
+                        </ul>
+                    </div>
+                    <button class="btn-pricing" data-plan="6 Months" data-type="Without Cardio" data-price="8000">Join Now</button>
+                    <p class="no-contract">Most popular choice</p>
+                </div>
+
+                <div class="pricing-card">
+                    <div class="pricing-header">
+                        <h3>Annual</h3>
+                        <div class="price">
+                            <span class="currency">₹</span>
+                            <span class="amount">14,000</span>
+                            <span class="period">/year</span>
+                        </div>
+                        <p class="save-tag">Save ₹10,000</p>
+                    </div>
+                    <div class="pricing-features">
+                        <ul>
+                            <li><i class="fas fa-check"></i> Full gym access</li>
+                            <li><i class="fas fa-check"></i> Free weights &amp; machines</li>
+                            <li><i class="fas fa-check"></i> Changing room &amp; lockers</li>
+                            <li><i class="fas fa-check"></i> Expert trainer guidance</li>
+                            <li><i class="fas fa-times"></i> Cardio equipment</li>
+                            <li><i class="fas fa-times"></i> HIIT &amp; cycling sessions</li>
+                        </ul>
+                    </div>
+                    <button class="btn-pricing" data-plan="Annual" data-type="Without Cardio" data-price="14000">Join Now</button>
+                </div>
+            </div>
+
+            <!-- WITH CARDIO PLANS -->
+            <div class="pricing-cards plan-group" id="planWith" style="display:none;">
+                <div class="pricing-card">
+                    <div class="pricing-header">
+                        <h3>Monthly</h3>
+                        <div class="price">
+                            <span class="currency">₹</span>
+                            <span class="amount">2,500</span>
+                            <span class="period">/month</span>
+                        </div>
+                    </div>
+                    <div class="pricing-features">
+                        <ul>
+                            <li><i class="fas fa-check"></i> Full gym access</li>
+                            <li><i class="fas fa-check"></i> Free weights &amp; machines</li>
+                            <li><i class="fas fa-check"></i> Changing room &amp; lockers</li>
+                            <li><i class="fas fa-check"></i> Expert trainer guidance</li>
+                            <li><i class="fas fa-check"></i> Cardio equipment</li>
+                            <li><i class="fas fa-check"></i> HIIT &amp; cycling sessions</li>
+                        </ul>
+                    </div>
+                    <button class="btn-pricing" data-plan="Monthly" data-type="With Cardio" data-price="2500">Join Now</button>
+                </div>
+
+                <div class="pricing-card">
+                    <div class="pricing-header">
+                        <h3>3 Months</h3>
+                        <div class="price">
+                            <span class="currency">₹</span>
+                            <span class="amount">6,000</span>
+                            <span class="period">/3 months</span>
+                        </div>
+                        <p class="save-tag">Save ₹1,500</p>
+                    </div>
+                    <div class="pricing-features">
+                        <ul>
+                            <li><i class="fas fa-check"></i> Full gym access</li>
+                            <li><i class="fas fa-check"></i> Free weights &amp; machines</li>
+                            <li><i class="fas fa-check"></i> Changing room &amp; lockers</li>
+                            <li><i class="fas fa-check"></i> Expert trainer guidance</li>
+                            <li><i class="fas fa-check"></i> Cardio equipment</li>
+                            <li><i class="fas fa-check"></i> HIIT &amp; cycling sessions</li>
+                        </ul>
+                    </div>
+                    <button class="btn-pricing" data-plan="3 Months" data-type="With Cardio" data-price="6000">Join Now</button>
+                </div>
+
+                <div class="pricing-card featured">
+                    <div class="popular-badge">Best Value</div>
+                    <div class="pricing-header">
+                        <h3>6 Months</h3>
+                        <div class="price">
+                            <span class="currency">₹</span>
+                            <span class="amount">8,500</span>
+                            <span class="period">/6 months</span>
+                        </div>
+                        <p class="save-tag">Save ₹6,500</p>
+                    </div>
+                    <div class="pricing-features">
+                        <ul>
+                            <li><i class="fas fa-check"></i> Full gym access</li>
+                            <li><i class="fas fa-check"></i> Free weights &amp; machines</li>
+                            <li><i class="fas fa-check"></i> Changing room &amp; lockers</li>
+                            <li><i class="fas fa-check"></i> Expert trainer guidance</li>
+                            <li><i class="fas fa-check"></i> Cardio equipment</li>
+                            <li><i class="fas fa-check"></i> HIIT &amp; cycling sessions</li>
+                        </ul>
+                    </div>
+                    <button class="btn-pricing" data-plan="6 Months" data-type="With Cardio" data-price="8500">Join Now</button>
+                    <p class="no-contract">Most popular choice</p>
+                </div>
+
+                <div class="pricing-card">
+                    <div class="pricing-header">
+                        <h3>Annual</h3>
+                        <div class="price">
+                            <span class="currency">₹</span>
+                            <span class="amount">15,000</span>
+                            <span class="period">/year</span>
+                        </div>
+                        <p class="save-tag">Save ₹15,000</p>
+                    </div>
+                    <div class="pricing-features">
+                        <ul>
+                            <li><i class="fas fa-check"></i> Full gym access</li>
+                            <li><i class="fas fa-check"></i> Free weights &amp; machines</li>
+                            <li><i class="fas fa-check"></i> Changing room &amp; lockers</li>
+                            <li><i class="fas fa-check"></i> Expert trainer guidance</li>
+                            <li><i class="fas fa-check"></i> Cardio equipment</li>
+                            <li><i class="fas fa-check"></i> HIIT &amp; cycling sessions</li>
+                        </ul>
+                    </div>
+                    <button class="btn-pricing" data-plan="Annual" data-type="With Cardio" data-price="15000">Join Now</button>
+                </div>
+            </div>
+
+            <div class="membership-extras">
+                <div class="extra-item">
+                    <i class="fas fa-user-graduate"></i>
+                    <h4>Student Offer</h4>
+                    <p>Special discounted rates for students with valid college ID</p>
+                </div>
+                <div class="extra-item">
+                    <i class="fas fa-users"></i>
+                    <h4>Couple / Duo Membership</h4>
+                    <p>Join together and get exclusive couples pricing on any plan</p>
+                </div>
+                <div class="extra-item">
+                    <i class="fas fa-building"></i>
+                    <h4>Corporate Tie-ups</h4>
+                    <p>Group memberships for companies and organisations in Mysore</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Facilities Section -->
+    <section id="facilities" class="facilities-section">
+        <div class="threads-container" id="facilitiesThreadsContainer"></div>
+        <div class="container" style="position: relative; z-index: 1;">
+            <div class="section-header">
+                <h2 class="section-title scroll-float">Premium Training Facilities</h2>
+                <p class="section-subtitle scroll-float" style="white-space: nowrap;">State-of-the-art equipment and amenities for your ultimate fitness experience</p>
+            </div>
+
+            <div class="facilities-grid">
+                <div class="facility-card">
+                    <div class="facility-icon">
+                        <i class="fas fa-dumbbell"></i>
+                    </div>
+                    <h3>Free Weights Zone</h3>
+                    <p>Complete range of dumbbells, barbells, and weight plates — from 1 kg to 50 kg for every level.</p>
+                </div>
+
+                <div class="facility-card">
+                    <div class="facility-icon">
+                        <i class="fas fa-running"></i>
+                    </div>
+                    <h3>Cardio Zone</h3>
+                    <p>Treadmills, stationary bikes, and cross-trainers to boost your stamina and burn calories faster.</p>
+                </div>
+
+                <div class="facility-card">
+                    <div class="facility-icon">
+                        <i class="fas fa-snowflake"></i>
+                    </div>
+                    <h3>AC Training Hall</h3>
+                    <p>Fully air-conditioned spacious hall — stay cool and train harder even in Mysore's warm climate.</p>
+                </div>
+
+                <div class="facility-card">
+                    <div class="facility-icon">
+                        <i class="fas fa-user-shield"></i>
+                    </div>
+                    <h3>CCTV Surveillance</h3>
+                    <p>24×7 CCTV coverage across all areas ensuring a safe and secure training environment.</p>
+                </div>
+
+                <div class="facility-card">
+                    <div class="facility-icon">
+                        <i class="fas fa-door-open"></i>
+                    </div>
+                    <h3>Changing Rooms &amp; Lockers</h3>
+                    <p>Separate changing rooms with secure lockers — store your belongings worry-free while you train.</p>
+                </div>
+
+                <div class="facility-card">
+                    <div class="facility-icon">
+                        <i class="fas fa-bullseye"></i>
+                    </div>
+                    <h3>Personal Training Zone</h3>
+                    <p>Dedicated area for one-on-one sessions with our certified trainers to fast-track your results.</p>
+                </div>
+
+                <div class="facility-card">
+                    <div class="facility-icon">
+                        <i class="fas fa-capsules"></i>
+                    </div>
+                    <h3>Supplements Corner</h3>
+                    <p>Trusted protein powders, mass gainers, and nutrition supplements available on-site.</p>
+                </div>
+
+                <div class="facility-card">
+                    <div class="facility-icon">
+                        <i class="fas fa-music"></i>
+                    </div>
+                    <h3>Energising Music System</h3>
+                    <p>High-quality sound system with high-energy playlists to keep you motivated through every rep.</p>
+                </div>
+            </div>
+
+            <!-- Image Gallery -->
+            <div class="facilities-gallery">
+                <div class="gallery-item">
+                    <img loading="lazy" src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=800" alt="Gym Equipment">
+                </div>
+                <div class="gallery-item">
+                    <img loading="lazy" src="https://images.unsplash.com/photo-1571902943202-507ec2618e8f?w=800" alt="Cardio Area">
+                </div>
+                <div class="gallery-item">
+                    <img loading="lazy" src="https://images.unsplash.com/photo-1540497077202-7c8a3999166f?w=800" alt="Yoga Studio">
+                </div>
+                <div class="gallery-item">
+                    <img loading="lazy" src="https://images.unsplash.com/photo-1576678927484-cc907957088c?w=800" alt="Pool">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trainers Section -->
+    <section id="trainers" class="trainers-section">
+        <div class="threads-container" id="trainersThreadsContainer"></div>
+        <div class="container" style="position: relative; z-index: 1;">
+            <div class="section-header">
+                <h2 class="section-title scroll-float">Meet Our Expert Trainers</h2>
+                <p class="section-subtitle scroll-float">Certified professionals dedicated to helping you achieve your goals</p>
+            </div>
+
+            <div class="trainers-grid">
+                <div class="trainer-card">
+                    <div class="trainer-image">
+                        <img loading="lazy" src="images/trainer-zulqarnain.png" alt="Syed Zulqarnain" onerror="this.src='https://images.unsplash.com/photo-1567013127542-490d757e51fc?w=600'">
+                        <div class="trainer-social">
+                            <a href="https://www.instagram.com/syed_zulqharnain/" target="_blank" rel="noopener noreferrer"><i class="fab fa-instagram"></i></a>
+                        </div>
+                    </div>
+                    <div class="trainer-info">
+                        <h3>Syed Zulqarnain</h3>
+                        <span class="trainer-title">Head Strength Coach</span>
+                        <p class="trainer-bio">Expert in strength training, muscle building, and body transformation. Dedicated to helping members reach their peak potential.</p>
+                        <div class="trainer-specialties">
+                            <span>Strength Training</span>
+                            <span>Body Building</span>
+                            <span>Weight Loss</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="trainer-card">
+                    <div class="trainer-image">
+                        <img loading="lazy" src="images/trainer-ameen.png" alt="Syed Ameen" onerror="this.src='https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?w=600'">
+                        <div class="trainer-social">
+                            <a href="https://www.instagram.com/prince_syed_512/" target="_blank" rel="noopener noreferrer"><i class="fab fa-instagram"></i></a>
+                        </div>
+                    </div>
+                    <div class="trainer-info">
+                        <h3>Syed Ameen</h3>
+                        <span class="trainer-title">Fitness &amp; Cardio Specialist</span>
+                        <p class="trainer-bio">Specialises in cardio training, functional fitness, and endurance conditioning. Known for his high-energy and motivating sessions.</p>
+                        <div class="trainer-specialties">
+                            <span>Cardio</span>
+                            <span>HIIT</span>
+                            <span>Functional Fitness</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="testimonials-section">
+        <div id="testimonialsThreadsContainer" class="threads-container"></div>
+        <div class="container" style="position: relative; z-index: 1;">
+            <div class="section-header">
+                <h2 class="section-title scroll-float">Success Stories</h2>
+                <p class="section-subtitle scroll-float">Real transformations from our amazing members</p>
+            </div>
+
+            <div class="testimonials-carousel">
+                <button class="carousel-btn prev" id="prevTestimonial">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+
+                <div class="testimonials-track" id="testimonialsTrack">
+                    <div class="testimonial-card active">
+                        <div class="testimonial-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <p class="testimonial-text">
+                            "Divine Fitness is the best gym in Mysore! I lost 12 kg in just 3 months with the guidance of the trainers here. The environment is super motivating and the equipment is top quality. Highly recommend!"
+                        </p>
+                        <div class="testimonial-author">
+                            <img loading="lazy" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200" alt="Rahul Gowda">
+                            <div class="author-info">
+                                <h4>Rahul Gowda</h4>
+                                <span>Member since 2025 · Mysore</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="testimonial-card">
+                        <div class="testimonial-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <p class="testimonial-text">
+                            "I've been going to Divine Fitness for 6 months and the transformation has been incredible. The trainers are very knowledgeable and always push you to do better. The gym is clean and the AC is a blessing in Mysore's heat!"
+                        </p>
+                        <div class="testimonial-author">
+                            <img loading="lazy" src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=200" alt="Priya Nair">
+                            <div class="author-info">
+                                <h4>Priya Nair</h4>
+                                <span>Member since 2025 · Mysore</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="testimonial-card">
+                        <div class="testimonial-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <p class="testimonial-text">
+                            "Joined Divine Fitness with the annual plan and it's worth every rupee. The trainers personally track your progress and the atmosphere is very friendly. Best decision I made for my health!"
+                        </p>
+                        <div class="testimonial-author">
+                            <img loading="lazy" src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=200" alt="Mohammed Farhan">
+                            <div class="author-info">
+                                <h4>Mohammed Farhan</h4>
+                                <span>Member since 2024 · Mysore</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="testimonial-card">
+                        <div class="testimonial-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <p class="testimonial-text">
+                            "As working woman in Mysore I was looking for a gym that was safe, clean and had good trainers. Divine Fitness ticks all the boxes. The lockers and changing room are very clean. I feel very comfortable here."
+                        </p>
+                        <div class="testimonial-author">
+                            <img loading="lazy" src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=200" alt="Kavitha Suresh">
+                            <div class="author-info">
+                                <h4>Kavitha Suresh</h4>
+                                <span>Member since 2025 · Mysore</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="carousel-btn next" id="nextTestimonial">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+            </div>
+
+            <div class="carousel-dots" id="carouselDots"></div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact-section">
+        <div id="contactThreadsContainer" class="threads-container"></div>
+        <div class="container" style="position: relative; z-index: 1;">
+            <div class="section-header">
+                <h2 class="section-title scroll-float">Get In Touch</h2>
+                <p class="section-subtitle scroll-float">Visit us or reach out - we're here to help you start your fitness journey</p>
+            </div>
+
+            <div class="contact-wrapper">
+                <div class="contact-info">
+                    <div class="info-card">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <h3>Location</h3>
+                        <p>Divine Fitness<br>Mysore, Karnataka<br>India</p>
+                    </div>
+
+                    <div class="info-card">
+                        <i class="fas fa-clock"></i>
+                        <h3>Hours</h3>
+                        <table class="hours-table">
+                            <tr><td>Monday</td><td>6:00 AM – 11:00 PM</td></tr>
+                            <tr><td>Tuesday</td><td>6:00 AM – 11:00 PM</td></tr>
+                            <tr><td>Wednesday</td><td>6:00 AM – 11:00 PM</td></tr>
+                            <tr><td>Thursday</td><td>6:00 AM – 11:00 PM</td></tr>
+                            <tr><td>Friday</td><td>6:00 AM – 11:00 PM</td></tr>
+                            <tr><td>Saturday</td><td>6:00 AM – 11:00 PM</td></tr>
+                            <tr><td>Sunday</td><td>6:00 AM – 11:00 PM</td></tr>
+                        </table>
+                    </div>
+
+                    <div class="info-card">
+                        <i class="fas fa-phone"></i>
+                        <h3>Contact</h3>
+                        <p>Email: info@divinefitnessmysore.com<br>
+                        WhatsApp: 9606825783</p>
+                    </div>
+
+                    <div class="info-card">
+                        <i class="fas fa-shield-alt"></i>
+                        <h3>Safety &amp; Access</h3>
+                        <p>CCTV monitored premises<br>
+                        Separate entry for ladies<br>
+                        Wheelchair accessible</p>
+                    </div>
+                </div>
+
+                <div class="contact-form-wrapper">
+                    <form class="contact-form" id="contactForm">
+                        <div class="form-group">
+                            <label for="name">Full Name</label>
+                            <input type="text" id="name" name="name" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email">Email Address</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="phone">Phone Number</label>
+                            <input type="tel" id="phone" name="phone">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="interest">I'm Interested In</label>
+                            <select id="interest" name="interest">
+                                <option value="">Select an option</option>
+                                <option value="membership">Membership Information</option>
+                                <option value="trial">Free Trial</option>
+                                <option value="personal-training">Personal Training</option>
+                                <option value="corporate">Corporate Packages</option>
+                                <option value="other">Other Inquiry</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="message">Message</label>
+                            <textarea id="message" name="message" rows="4" required></textarea>
+                        </div>
+
+                        <button type="submit" class="btn-submit">Send Message</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Map -->
+            <div class="map-container">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3897.714647368864!2d76.6745516!3d12.334983300000001!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3baf71004603b1b9%3A0x7ffa2932bede24b4!2sDIVINE%20FITNESS!5e0!3m2!1sen!2sin!4v1773554818303!5m2!1sen!2sin" width="100%" height="400" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <i class="fas fa-dumbbell"></i>
+                        <span>DIVINE FITNESS</span>
+                    </div>
+                    <p>Transform your body, elevate your mind. Join the Divine Fitness community today.</p>
+                    <div class="social-links">
+                        <a href="https://www.instagram.com/divine_fitness_official/" target="_blank" rel="noopener noreferrer"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#classes">Classes</a></li>
+                        <li><a href="#membership">Membership</a></li>
+                        <li><a href="#facilities">Facilities</a></li>
+                        <li><a href="#trainers">Trainers</a></li>
+
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Support</h4>
+                    <ul>
+                        <li><a href="#contact">Contact Us</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Newsletter</h4>
+                    <p>Get fitness tips and exclusive offers delivered to your inbox.</p>
+                    <form class="newsletter-form">
+                        <input type="email" placeholder="Your email address" required>
+                        <button type="submit"><i class="fas fa-paper-plane"></i></button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 Divine Fitness. All rights reserved.</p>
+                <div class="footer-legal">
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                    <a href="#">Cancellation Policy</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating Action Button -->
+    <div class="floating-btn" id="floatingBtn">
+        <button onclick="openJoinModal()">
+            <i class="fas fa-plus"></i>
+            <span>Join Now</span>
+        </button>
+    </div>
+
+    <script src="js/ogl-bundle.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gl-matrix@3.4.3/gl-matrix-min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script src="js/threads.js"></script>
+    <!-- Supabase SDK -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/config.js"></script>
+    <script src="js/db.js"></script>
+    <script src="js/flowing-menu.js"></script>
+    <script src="js/infinite-menu.js"></script>
+    <script src="js/script.js"></script>
+    <script>
+        // Counter Animation for Stats
+        function animateCounter(element) {
+            const target = parseInt(element.getAttribute('data-count'));
+            const label = element.parentElement.querySelector('.stat-label').textContent;
+            const showPlus = label === 'Active Members' || label === 'Expert Trainers';
+            
+            let current = 0;
+            const increment = target / 50;
+            const duration = 2000;
+            const stepTime = duration / 50;
+            
+            const timer = setInterval(() => {
+                current += increment;
+                if (current >= target) {
+                    element.textContent = target + (showPlus ? '+' : '');
+                    clearInterval(timer);
+                } else {
+                    element.textContent = Math.floor(current) + (showPlus ? '+' : '');
+                }
+            }, stepTime);
+        }
+        
+        // Initialize Flowing Menu with Divine Fitness theme
+        document.addEventListener('DOMContentLoaded', function() {
+            // Animate stat counters on page load
+            document.querySelectorAll('.stat-number').forEach(stat => {
+                animateCounter(stat);
+            });
+            // Initialize threads effect — lazy via IntersectionObserver
+            // Each WebGL canvas only starts its rAF loop when the section scrolls into view
+            if (typeof initThreadsEffect !== 'undefined') {
+                const threadsConfig = [
+                    { id: 'classesThreadsContainer',     color: [1, 1, 1], amplitude: 0.5 },
+                    { id: 'membershipThreadsContainer',  color: [1, 1, 1], amplitude: 0.5 },
+                    { id: 'facilitiesThreadsContainer',  color: [1, 1, 1], amplitude: 0.5 },
+                    { id: 'trainersThreadsContainer',    color: [1, 1, 1], amplitude: 0.5 },
+                    { id: 'testimonialsThreadsContainer',color: [1, 1, 1], amplitude: 0.6 },
+                    { id: 'contactThreadsContainer',     color: [1, 1, 1], amplitude: 0.6 },
+                ];
+
+                const threadsObserver = new IntersectionObserver(function(entries) {
+                    entries.forEach(function(entry) {
+                        if (entry.isIntersecting && !entry.target.dataset.threadsReady) {
+                            entry.target.dataset.threadsReady = '1';
+                            const conf = threadsConfig.find(c => c.id === entry.target.id);
+                            if (conf) initThreadsEffect(conf.id, conf.color, conf.amplitude, 0, true);
+                        }
+                    });
+                }, { rootMargin: '150px' });
+
+                threadsConfig.forEach(function(conf) {
+                    const el = document.getElementById(conf.id);
+                    if (el) threadsObserver.observe(el);
+                });
+            }
+
+            // Initialize 3D Infinite Menu
+            if (typeof glMatrix !== 'undefined') {
+                const infiniteMenuItems = [
+                    {
+                        image: 'https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=900&h=900&fit=crop',
+                        link: '#trainers',
+                        title: 'Expert Trainers',
+                        description: 'Certified professionals dedicated to your success'
+                    },
+                    {
+                        image: 'https://images.unsplash.com/photo-1540497077202-7c8a3999166f?w=900&h=900&fit=crop',
+                        link: '#facilities',
+                        title: 'State-of-Art Facilities',
+                        description: 'Premium equipment and amenities'
+                    },
+                    {
+                        image: 'https://images.unsplash.com/photo-1571902943202-507ec2618e8f?w=900&h=900&fit=crop',
+                        link: '#classes',
+                        title: 'Group Classes',
+                        description: '4 weekly classes for all levels'
+                    },
+                    {
+                        image: 'https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?w=900&h=900&fit=crop',
+                        link: '#membership',
+                        title: 'Membership Plans',
+                        description: 'Flexible options for every lifestyle'
+                    }
+                ];
+
+                const canvas = document.getElementById('infinite-grid-menu-canvas');
+                if (canvas && window.InfiniteGridMenu) {
+                    const menu = new InfiniteGridMenu(
+                        canvas,
+                        infiniteMenuItems,
+                        function(index) {
+                            const item = infiniteMenuItems[index % infiniteMenuItems.length];
+                            document.getElementById('actionButton').onclick = function() {
+                                window.location.href = item.link;
+                            };
+                        },
+                        function(isMoving) {
+                            const btn = document.getElementById('actionButton');
+                            if (isMoving) {
+                                btn.className = 'action-button inactive';
+                            } else {
+                                btn.className = 'action-button active';
+                            }
+                        },
+                        function(sketch) {
+                            sketch.run();
+                        },
+                        1.0
+                    );
+                }
+            }
+        });
+    </script>
+
+    <!-- Join Now Modal -->
+    <div id="joinModal" class="join-modal-overlay" style="display:none;" onclick="if(event.target===this)closeJoinModal()">
+        <div class="join-modal">
+            <button class="join-modal-close" onclick="closeJoinModal()">&times;</button>
+            <div class="join-modal-header">
+                <i class="fas fa-dumbbell"></i>
+                <h2>Join Divine Fitness</h2>
+                <p>Fill in your details and we'll get back to you within 24 hours</p>
+            </div>
+            <form id="joinForm" onsubmit="submitJoinForm(event)">
+                <div class="join-form-row">
+                    <div class="join-form-group">
+                        <label for="jf-name">Full Name *</label>
+                        <input type="text" id="jf-name" name="name" required placeholder="Your full name">
+                    </div>
+                    <div class="join-form-group">
+                        <label for="jf-phone">Phone Number *</label>
+                        <input type="tel" id="jf-phone" name="phone" required placeholder="Your mobile number">
+                    </div>
+                </div>
+                <div class="join-form-group">
+                    <label for="jf-email">Email Address</label>
+                    <input type="email" id="jf-email" name="email" placeholder="Your email (optional)">
+                </div>
+                <div class="join-form-row">
+                    <div class="join-form-group">
+                        <label for="jf-plan">Membership Plan *</label>
+                        <select id="jf-plan" name="plan" required>
+                            <option value="">Select plan</option>
+                            <option value="Monthly">Monthly</option>
+                            <option value="3 Months">3 Months</option>
+                            <option value="6 Months">6 Months</option>
+                            <option value="Annual">Annual</option>
+                        </select>
+                    </div>
+                    <div class="join-form-group">
+                        <label for="jf-type">Plan Type *</label>
+                        <select id="jf-type" name="type" required>
+                            <option value="">Select type</option>
+                            <option value="Without Cardio">Without Cardio</option>
+                            <option value="With Cardio">With Cardio</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="join-form-group">
+                    <label for="jf-goal">Your Fitness Goal</label>
+                    <select id="jf-goal" name="goal">
+                        <option value="">Select your goal</option>
+                        <option value="Weight Loss">Weight Loss</option>
+                        <option value="Muscle Building">Muscle Building</option>
+                        <option value="General Fitness">General Fitness &amp; Health</option>
+                        <option value="Strength Training">Strength Training</option>
+                        <option value="Cardio &amp; Endurance">Cardio &amp; Endurance</option>
+                    </select>
+                </div>
+                <div id="jf-price-display" class="join-price-display" style="display:none;"></div>
+                <button type="submit" class="join-submit-btn">
+                    <i class="fas fa-check-circle"></i> Submit Registration
+                </button>
+                <p class="join-note">* Our team will contact you to confirm your membership and process payment at the gym.</p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Success Toast -->
+    <div id="joinSuccessToast" class="join-toast" style="display:none;">
+        <i class="fas fa-check-circle"></i>
+        <span>Registration received! We'll contact you soon.</span>
+    </div>
+
+    <script>
+    // =====================================
+    // Join Now Modal Logic
+    // =====================================
+    const PRICE_MAP = {
+        'Monthly-Without Cardio': 2000,
+        'Monthly-With Cardio': 2500,
+        '3 Months-Without Cardio': 5000,
+        '3 Months-With Cardio': 6000,
+        '6 Months-Without Cardio': 8000,
+        '6 Months-With Cardio': 8500,
+        'Annual-Without Cardio': 14000,
+        'Annual-With Cardio': 15000
+    };
+
+    function openJoinModal(plan, type, price) {
+        const modal = document.getElementById('joinModal');
+        modal.style.display = 'flex';
+        document.body.style.overflow = 'hidden';
+        if (plan) document.getElementById('jf-plan').value = plan;
+        if (type) document.getElementById('jf-type').value = type;
+        updatePriceDisplay();
+    }
+
+    function closeJoinModal() {
+        document.getElementById('joinModal').style.display = 'none';
+        document.body.style.overflow = '';
+    }
+
+    function updatePriceDisplay() {
+        const plan = document.getElementById('jf-plan').value;
+        const type = document.getElementById('jf-type').value;
+        const display = document.getElementById('jf-price-display');
+        if (plan && type) {
+            const key = plan + '-' + type;
+            const price = PRICE_MAP[key];
+            if (price) {
+                display.style.display = 'block';
+                display.innerHTML = '<i class="fas fa-tag"></i> Plan: <strong>' + plan + ' — ' + type + '</strong> &nbsp;|&nbsp; <strong>₹' + price.toLocaleString('en-IN') + '</strong>';
+            }
+        } else {
+            display.style.display = 'none';
+        }
+    }
+
+    document.getElementById('jf-plan').addEventListener('change', updatePriceDisplay);
+    document.getElementById('jf-type').addEventListener('change', updatePriceDisplay);
+
+    // Pricing card Join Now buttons
+    document.querySelectorAll('.btn-pricing').forEach(function(btn) {
+        btn.addEventListener('click', function() {
+            openJoinModal(this.dataset.plan, this.dataset.type, this.dataset.price);
+        });
+    });
+
+    // Hero CTA "Start Your Journey" button
+    document.querySelector('.pulse-btn').addEventListener('click', function(e) {
+        e.preventDefault();
+        openJoinModal();
+    });
+
+    async function submitJoinForm(e) {
+        e.preventDefault();
+        const plan = document.getElementById('jf-plan').value;
+        const type = document.getElementById('jf-type').value;
+        const key = plan + '-' + type;
+        const registration = {
+            name:  document.getElementById('jf-name').value,
+            phone: document.getElementById('jf-phone').value,
+            email: document.getElementById('jf-email').value,
+            plan:  plan,
+            type:  type,
+            goal:  document.getElementById('jf-goal').value,
+            price: PRICE_MAP[key] || ''
+        };
+
+        // Save to Supabase (primary)
+        await saveMember(registration);
+
+        closeJoinModal();
+        document.getElementById('joinForm').reset();
+        document.getElementById('jf-price-display').style.display = 'none';
+
+        // Show toast
+        const toast = document.getElementById('joinSuccessToast');
+        toast.style.display = 'flex';
+        setTimeout(function() { toast.style.display = 'none'; }, 4000);
+    }
+
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape') closeJoinModal();
+    });
+
+    // =====================================
+    // Membership Plan Toggle (With / Without Cardio)
+    // =====================================
+    document.querySelectorAll('.plan-toggle-btn').forEach(function(btn) {
+        btn.addEventListener('click', function() {
+            document.querySelectorAll('.plan-toggle-btn').forEach(function(b) { b.classList.remove('active'); });
+            this.classList.add('active');
+            var planType = this.dataset.plan;
+            var showEl = document.getElementById(planType === 'without' ? 'planWithout' : 'planWith');
+            var hideEl = document.getElementById(planType === 'without' ? 'planWith' : 'planWithout');
+            hideEl.style.display = 'none';
+            showEl.style.display = '';
+            // Ensure GSAP-animated cards in new tab are visible
+            showEl.querySelectorAll('.pricing-card').forEach(function(card) {
+                card.style.opacity = '1';
+                card.style.transform = 'none';
+            });
+        });
+    });
+
+    // =====================================
+    // Testimonial Carousel Dots
+    // =====================================
+    (function() {
+        var dotsContainer = document.getElementById('carouselDots');
+        var cards = document.querySelectorAll('.testimonial-card');
+        if (!dotsContainer || !cards.length) return;
+        cards.forEach(function(_, i) {
+            var dot = document.createElement('button');
+            dot.className = 'dot' + (i === 0 ? ' active' : '');
+            dot.setAttribute('aria-label', 'Go to testimonial ' + (i + 1));
+            dot.addEventListener('click', function() {
+                // trigger the existing goToTestimonial function if available
+                if (typeof goToTestimonial === 'function') goToTestimonial(i);
+            });
+            dotsContainer.appendChild(dot);
+        });
+    })();
+
+    // =====================================
+    // Contact Form → Supabase
+    // =====================================
+    document.getElementById('contactForm').addEventListener('submit', async function(e) {
+        e.preventDefault();
+        const btn = this.querySelector('button[type="submit"]');
+        btn.textContent = 'Sending...';
+        btn.disabled = true;
+
+        const ok = await saveEnquiry({
+            name:     document.getElementById('name').value,
+            email:    document.getElementById('email').value,
+            phone:    document.getElementById('phone').value,
+            interest: document.getElementById('interest').value,
+            message:  document.getElementById('message').value
+        });
+
+        if (ok) {
+            btn.textContent = 'Message Sent!';
+            this.reset();
+        } else {
+            btn.textContent = 'Failed — Try Again';
+        }
+        setTimeout(function() { btn.textContent = 'Send Message'; btn.disabled = false; }, 3000);
+    });
+    </script>
+</body>
+</html>

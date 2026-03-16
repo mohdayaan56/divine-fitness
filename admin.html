@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Divine Fitness — Admin Portal</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        :root {
+            --gold: #fdcb6e;
+            --gold-dark: #f39c12;
+            --bg: #0d0d0d;
+            --card-bg: #1a1a1a;
+            --border: rgba(255,255,255,0.1);
+            --text: #e0e0e0;
+            --text-dim: rgba(255,255,255,0.5);
+            --green: #27ae60;
+            --red: #e74c3c;
+        }
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            min-height: 100vh;
+        }
+
+        /* Header */
+        .admin-header {
+            background: var(--card-bg);
+            border-bottom: 1px solid var(--border);
+            padding: 18px 32px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .admin-header .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 20px;
+            font-weight: 800;
+            color: var(--gold);
+            letter-spacing: 1px;
+        }
+        .admin-header .logo i { font-size: 24px; }
+        .admin-badge {
+            background: rgba(253, 203, 110, 0.15);
+            border: 1px solid rgba(253, 203, 110, 0.35);
+            color: var(--gold);
+            font-size: 11px;
+            font-weight: 700;
+            padding: 4px 12px;
+            border-radius: 50px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+        .header-actions {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+        .btn-sm {
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.2s;
+        }
+        .btn-gold { background: var(--gold); color: #111; }
+        .btn-gold:hover { background: var(--gold-dark); }
+        .btn-outline {
+            background: transparent;
+            border: 1px solid var(--border);
+            color: var(--text);
+        }
+        .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+        .btn-danger { background: var(--red); color: #fff; }
+        .btn-danger:hover { background: #c0392b; }
+
+        /* Main */
+        .admin-main { padding: 32px; max-width: 1400px; margin: 0 auto; }
+
+        /* Stats bar */
+        .stats-bar {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 16px;
+            margin-bottom: 32px;
+        }
+        .stat-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 20px 24px;
+        }
+        .stat-card .label {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-dim);
+            margin-bottom: 8px;
+        }
+        .stat-card .value {
+            font-size: 32px;
+            font-weight: 800;
+            color: var(--gold);
+        }
+        .stat-card .sub {
+            font-size: 12px;
+            color: var(--text-dim);
+            margin-top: 4px;
+        }
+
+        /* Filters */
+        .filters {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+        .filter-select {
+            padding: 8px 14px;
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            color: var(--text);
+            font-size: 13px;
+            cursor: pointer;
+        }
+        .filter-select:focus { outline: none; border-color: var(--gold); }
+        .search-input {
+            padding: 8px 14px;
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            color: var(--text);
+            font-size: 13px;
+            min-width: 220px;
+        }
+        .search-input::placeholder { color: var(--text-dim); }
+        .search-input:focus { outline: none; border-color: var(--gold); }
+        .filters-right { margin-left: auto; display: flex; gap: 8px; }
+
+        /* Table */
+        .table-wrap {
+            background: var(--card-bg);
+            border-radius: 16px;
+            border: 1px solid var(--border);
+            overflow: hidden;
+        }
+        .table-header {
+            padding: 18px 24px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .table-title {
+            font-size: 16px;
+            font-weight: 700;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        thead th {
+            padding: 14px 18px;
+            text-align: left;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-dim);
+            border-bottom: 1px solid var(--border);
+            white-space: nowrap;
+        }
+        tbody tr {
+            transition: background 0.15s;
+        }
+        tbody tr:hover { background: rgba(255,255,255,0.03); }
+        tbody tr:not(:last-child) td { border-bottom: 1px solid rgba(255,255,255,0.05); }
+        td {
+            padding: 14px 18px;
+            font-size: 14px;
+            vertical-align: middle;
+        }
+        .td-name { font-weight: 600; color: #fff; }
+        .td-phone a { color: var(--gold); text-decoration: none; }
+        .td-phone a:hover { text-decoration: underline; }
+        .plan-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 4px 10px;
+            border-radius: 50px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        .plan-monthly { background: rgba(52, 152, 219, 0.15); color: #3498db; }
+        .plan-3months { background: rgba(155, 89, 182, 0.15); color: #9b59b6; }
+        .plan-6months { background: rgba(253, 203, 110, 0.15); color: var(--gold); }
+        .plan-annual { background: rgba(39, 174, 96, 0.15); color: #27ae60; }
+        .type-badge {
+            font-size: 11px;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-weight: 600;
+        }
+        .type-with { background: rgba(231,76,60,0.15); color: #e74c3c; }
+        .type-without { background: rgba(149,165,166,0.15); color: #95a5a6; }
+        .status-select {
+            padding: 5px 10px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 600;
+            border: 1px solid var(--border);
+            background: var(--bg);
+            color: var(--text);
+            cursor: pointer;
+        }
+        .price-cell { font-weight: 700; color: var(--gold); }
+        .date-cell { font-size: 12px; color: var(--text-dim); }
+        .delete-btn {
+            background: transparent;
+            border: none;
+            color: var(--text-dim);
+            cursor: pointer;
+            padding: 6px;
+            border-radius: 6px;
+            transition: all 0.2s;
+        }
+        .delete-btn:hover { background: rgba(231,76,60,0.15); color: var(--red); }
+
+        /* Empty state */
+        .empty-state {
+            text-align: center;
+            padding: 80px 20px;
+        }
+        .empty-state i {
+            font-size: 48px;
+            color: var(--text-dim);
+            margin-bottom: 16px;
+            display: block;
+        }
+        .empty-state h3 { color: var(--text); font-size: 20px; margin-bottom: 8px; }
+        .empty-state p { color: var(--text-dim); font-size: 14px; }
+
+        /* Revenue section */
+        .revenue-section {
+            margin-top: 24px;
+            background: var(--card-bg);
+            border-radius: 14px;
+            border: 1px solid var(--border);
+            padding: 24px;
+        }
+        .revenue-title {
+            font-size: 15px;
+            font-weight: 700;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .revenue-title i { color: var(--gold); }
+        .revenue-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 12px;
+        }
+        .revenue-item {
+            padding: 14px;
+            border-radius: 10px;
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.06);
+        }
+        .revenue-item .r-label { font-size: 12px; color: var(--text-dim); margin-bottom: 6px; }
+        .revenue-item .r-value { font-size: 22px; font-weight: 800; color: var(--gold); }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .admin-main { padding: 16px; }
+            .admin-header { padding: 14px 16px; }
+            td, th { padding: 10px 12px; }
+            .filters { flex-direction: column; }
+            .filters-right { margin-left: 0; }
+        }
+    </style>
+</head>
+<body>
+
+<header class="admin-header">
+    <div class="logo">
+        <i class="fas fa-dumbbell"></i>
+        DIVINE FITNESS
+        <span class="admin-badge">Admin Portal</span>
+    </div>
+    <div class="header-actions">
+        <button class="btn-sm btn-gold" onclick="exportCSV()">
+            <i class="fas fa-download"></i> Export CSV
+        </button>
+        <a href="index.html" class="btn-sm btn-outline" style="text-decoration:none;">
+            <i class="fas fa-external-link-alt"></i> View Website
+        </a>
+        <button class="btn-sm btn-danger" onclick="clearAllData()">
+            <i class="fas fa-trash"></i> Clear All
+        </button>
+    </div>
+</header>
+
+<main class="admin-main">
+    <!-- Stats -->
+    <div class="stats-bar" id="statsBar"></div>
+
+    <!-- Filters -->
+    <div class="filters">
+        <input type="text" class="search-input" id="searchInput" placeholder="&#128269; Search by name or phone..." oninput="renderTable()">
+        <select class="filter-select" id="filterPlan" onchange="renderTable()">
+            <option value="">All Plans</option>
+            <option value="Monthly">Monthly</option>
+            <option value="3 Months">3 Months</option>
+            <option value="6 Months">6 Months</option>
+            <option value="Annual">Annual</option>
+        </select>
+        <select class="filter-select" id="filterType" onchange="renderTable()">
+            <option value="">All Types</option>
+            <option value="Without Cardio">Without Cardio</option>
+            <option value="With Cardio">With Cardio</option>
+        </select>
+        <select class="filter-select" id="filterStatus" onchange="renderTable()">
+            <option value="">All Statuses</option>
+            <option value="New">New</option>
+            <option value="Contacted">Contacted</option>
+            <option value="Joined">Joined</option>
+        </select>
+        <div class="filters-right">
+            <button class="btn-sm btn-outline" onclick="renderTable(); renderStats();">
+                <i class="fas fa-sync-alt"></i> Refresh
+            </button>
+        </div>
+    </div>
+
+    <!-- Table -->
+    <div class="table-wrap">
+        <div class="table-header">
+            <span class="table-title">Member Registrations</span>
+            <span id="recordCount" style="font-size:13px; color:var(--text-dim);"></span>
+        </div>
+        <div id="tableContainer"></div>
+    </div>
+
+    <!-- Revenue -->
+    <div class="revenue-section">
+        <div class="revenue-title"><i class="fas fa-rupee-sign"></i> Revenue Summary (from registrations)</div>
+        <div class="revenue-grid" id="revenueGrid"></div>
+    </div>
+</main>
+
+<script>
+function getData() {
+    return JSON.parse(localStorage.getItem('divineRegistrations') || '[]');
+}
+function saveData(data) {
+    localStorage.setItem('divineRegistrations', JSON.stringify(data));
+}
+
+function getPlanClass(plan) {
+    const map = { 'Monthly': 'plan-monthly', '3 Months': 'plan-3months', '6 Months': 'plan-6months', 'Annual': 'plan-annual' };
+    return map[plan] || 'plan-monthly';
+}
+function formatPrice(p) {
+    return p ? '₹' + Number(p).toLocaleString('en-IN') : '—';
+}
+
+function getFiltered() {
+    const q = document.getElementById('searchInput').value.toLowerCase();
+    const plan = document.getElementById('filterPlan').value;
+    const type = document.getElementById('filterType').value;
+    const status = document.getElementById('filterStatus').value;
+    return getData().filter(function(r) {
+        const matchQ = !q || r.name.toLowerCase().includes(q) || r.phone.includes(q) || (r.email && r.email.toLowerCase().includes(q));
+        const matchPlan = !plan || r.plan === plan;
+        const matchType = !type || r.type === type;
+        const matchStatus = !status || r.status === status;
+        return matchQ && matchPlan && matchType && matchStatus;
+    });
+}
+
+function renderStats() {
+    const all = getData();
+    const totalRevenue = all.filter(r => r.status === 'Joined').reduce((s, r) => s + (Number(r.price) || 0), 0);
+    const statsHTML = [
+        { label: 'Total Registrations', value: all.length, sub: 'All time' },
+        { label: 'New (Uncontacted)', value: all.filter(r => r.status === 'New').length, sub: 'Needs follow-up' },
+        { label: 'Joined Members', value: all.filter(r => r.status === 'Joined').length, sub: 'Confirmed paid' },
+        { label: 'Revenue Collected', value: '₹' + totalRevenue.toLocaleString('en-IN'), sub: 'From joined members' }
+    ].map(function(s) {
+        return '<div class="stat-card"><div class="label">' + s.label + '</div><div class="value">' + s.value + '</div><div class="sub">' + s.sub + '</div></div>';
+    }).join('');
+    document.getElementById('statsBar').innerHTML = statsHTML;
+}
+
+function renderTable() {
+    const rows = getFiltered();
+    document.getElementById('recordCount').textContent = rows.length + ' record' + (rows.length !== 1 ? 's' : '');
+    const container = document.getElementById('tableContainer');
+    if (!rows.length) {
+        container.innerHTML = '<div class="empty-state"><i class="fas fa-inbox"></i><h3>No registrations yet</h3><p>When members fill the Join Now form, they will appear here.</p></div>';
+        return;
+    }
+    let html = '<table><thead><tr><th>#</th><th>Name</th><th>Phone</th><th>Email</th><th>Plan</th><th>Type</th><th>Goal</th><th>Price</th><th>Date</th><th>Status</th><th></th></tr></thead><tbody>';
+    rows.forEach(function(r, i) {
+        html += '<tr>';
+        html += '<td style="color:var(--text-dim)">' + (i + 1) + '</td>';
+        html += '<td class="td-name">' + escHtml(r.name) + '</td>';
+        html += '<td class="td-phone"><a href="tel:' + escHtml(r.phone) + '">' + escHtml(r.phone) + '</a></td>';
+        html += '<td>' + (r.email ? '<a href="mailto:' + escHtml(r.email) + '" style="color:var(--text-dim);text-decoration:none">' + escHtml(r.email) + '</a>' : '—') + '</td>';
+        html += '<td><span class="plan-badge ' + getPlanClass(r.plan) + '">' + escHtml(r.plan) + '</span></td>';
+        html += '<td><span class="type-badge ' + (r.type === 'With Cardio' ? 'type-with' : 'type-without') + '">' + escHtml(r.type) + '</span></td>';
+        html += '<td style="font-size:13px; color:var(--text-dim)">' + (r.goal || '—') + '</td>';
+        html += '<td class="price-cell">' + formatPrice(r.price) + '</td>';
+        html += '<td class="date-cell">' + escHtml(r.date) + '</td>';
+        html += '<td><select class="status-select" onchange="updateStatus(' + r.id + ', this.value)">' +
+            ['New','Contacted','Joined'].map(function(s) { return '<option' + (r.status === s ? ' selected' : '') + '>' + s + '</option>'; }).join('') +
+            '</select></td>';
+        html += '<td><button class="delete-btn" onclick="deleteRecord(' + r.id + ')" title="Delete"><i class="fas fa-trash-alt"></i></button></td>';
+        html += '</tr>';
+    });
+    html += '</tbody></table>';
+    container.innerHTML = html;
+}
+
+function renderRevenue() {
+    const all = getData();
+    const PLANS = ['Monthly', '3 Months', '6 Months', 'Annual'];
+    const PRICE_MAP = {
+        'Monthly-Without Cardio': 2000, 'Monthly-With Cardio': 2500,
+        '3 Months-Without Cardio': 5000, '3 Months-With Cardio': 6000,
+        '6 Months-Without Cardio': 8000, '6 Months-With Cardio': 8500,
+        'Annual-Without Cardio': 14000, 'Annual-With Cardio': 15000
+    };
+    const total = all.reduce((s, r) => s + (Number(r.price) || 0), 0);
+    const joined = all.filter(r => r.status === 'Joined').reduce((s, r) => s + (Number(r.price) || 0), 0);
+    let html = [
+        { label: 'Expected (all)', value: '₹' + total.toLocaleString('en-IN') },
+        { label: 'Confirmed (joined)', value: '₹' + joined.toLocaleString('en-IN') },
+    ].concat(PLANS.map(function(p) {
+        const rev = all.filter(r => r.plan === p).reduce((s, r) => s + (Number(r.price) || 0), 0);
+        return { label: p + ' revenue', value: '₹' + rev.toLocaleString('en-IN') };
+    })).map(function(item) {
+        return '<div class="revenue-item"><div class="r-label">' + item.label + '</div><div class="r-value">' + item.value + '</div></div>';
+    }).join('');
+    document.getElementById('revenueGrid').innerHTML = html;
+}
+
+function updateStatus(id, status) {
+    const data = getData();
+    const rec = data.find(r => r.id === id);
+    if (rec) rec.status = status;
+    saveData(data);
+    renderStats();
+    renderRevenue();
+}
+
+function deleteRecord(id) {
+    if (!confirm('Delete this registration?')) return;
+    const data = getData().filter(r => r.id !== id);
+    saveData(data);
+    renderTable();
+    renderStats();
+    renderRevenue();
+}
+
+function clearAllData() {
+    if (!confirm('Delete ALL registrations? This cannot be undone.')) return;
+    localStorage.removeItem('divineRegistrations');
+    renderTable();
+    renderStats();
+    renderRevenue();
+}
+
+function exportCSV() {
+    const data = getData();
+    if (!data.length) { alert('No data to export.'); return; }
+    const headers = ['Name', 'Phone', 'Email', 'Plan', 'Type', 'Goal', 'Price', 'Date', 'Status'];
+    const rows = data.map(function(r) {
+        return [r.name, r.phone, r.email, r.plan, r.type, r.goal, r.price ? '₹' + r.price : '', r.date, r.status].map(function(v) {
+            return '"' + (v || '').replace(/"/g, '""') + '"';
+        }).join(',');
+    });
+    const csv = [headers.join(',')].concat(rows).join('\n');
+    const a = document.createElement('a');
+    a.href = 'data:text/csv;charset=utf-8,' + encodeURIComponent(csv);
+    a.download = 'divine-fitness-registrations-' + new Date().toISOString().slice(0,10) + '.csv';
+    a.click();
+}
+
+function escHtml(str) {
+    if (!str) return '';
+    return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+// Initialize
+renderStats();
+renderTable();
+renderRevenue();
+
+// Auto-refresh every 30 seconds
+setInterval(function() {
+    renderStats();
+    renderTable();
+    renderRevenue();
+}, 30000);
+</script>
+</body>
+</html>
