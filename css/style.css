@@ -1927,6 +1927,54 @@ section:nth-child(even) {
         height: 45px;
         font-size: 18px;
     }
+
+    /* Reduce vertical section padding */
+    section {
+        padding: 60px 0;
+    }
+
+    /* Gallery item height */
+    .gallery-item {
+        height: 220px;
+    }
+
+    /* Stack newsletter form vertically */
+    .newsletter-form {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .newsletter-form input {
+        width: 100%;
+        border-radius: 8px;
+    }
+
+    .newsletter-form button {
+        width: 100%;
+        border-radius: 8px;
+        padding: 12px;
+    }
+
+    /* Wrap footer legal links on small screens */
+    .footer-legal {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    /* Fix nav drawer text — white bg needs dark text */
+    .nav-menu .nav-link {
+        color: #1a1a1a;
+    }
+
+    /* Reduce gap when contact wrapper stacks */
+    .contact-wrapper {
+        gap: 30px;
+    }
+
+    /* Membership extras single column */
+    .membership-extras {
+        grid-template-columns: 1fr;
+    }
 }
 
 @media (max-width: 480px) {
@@ -1944,6 +1992,15 @@ section:nth-child(even) {
 
     .pricing-card.featured {
         transform: scale(1);
+    }
+
+    /* Tighter container padding on very small phones */
+    .container {
+        padding: 0 16px;
+    }
+
+    .stat-number {
+        font-size: 28px;
     }
 }
 
